@@ -14,8 +14,8 @@ def dft(x):
         suma = 0j #Esto por números compelos
 
         for m in range(n):
-            angilo = 2* np.pi * k * m/n
-            suma += x[m] * (np.cos(angilo) - 1j * np.sin(angilo))
+            angulo = 2* np.pi * k * m/n
+            suma += x[m] * (np.cos(angulo) - 1j * np.sin(angulo))
 
         X[k] = suma
 
@@ -28,15 +28,15 @@ def idft(X):
     if X.ndim != 1:
         raise ValueError("X debe ser un vector")
 
-    n = x.size
+    n = X.size
     x = np.zeros(n, dtype = complex)
 
     for m in range(n):
-        suma = 0j #Esto por números compelos
+        suma = 0j  #Esto por números compelos
 
         for k in range(n):
-            angilo = 2* np.pi * k * m/n
-            suma += X[k] * (np.cos(angilo) + 1j * np.sin(angilo))
+            angulo = 2* np.pi * k * m/n
+            suma += X[k] * (np.cos(angulo) + 1j * np.sin(angulo))
 
         x[m] = suma / n
 
@@ -69,3 +69,5 @@ def espectro(x, fs, ventana="rect", nfft=None):
     amp[1:(n + 1)//2] *= 2
 
     return freqs, amp
+
+
