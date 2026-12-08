@@ -9,7 +9,7 @@ RUN pip install .
 
 FROM base AS dev
 RUN pip install ".[dev]"
-COPY test/ test/
+COPY tests/ tests/
 CMD ["pytest", "-v"]
 
 FROM base AS runtime
