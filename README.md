@@ -159,7 +159,7 @@ En los cuatro diseños, `n_coef` es la cantidad de coeficientes (entero impar, m
 ```
 src/psi_lab/lab1/          módulos
 src/psi_lab/lab1/tareas/   scripts que generan figuras y tablas
-test/lab1/unit/            pruebas unitarias
-test/lab1/integration/     pruebas de integración
+tests/lab1/unit/           pruebas unitarias
+tests/lab1/integration/    pruebas de integración
 informe/                   informe del laboratorio
 ```
