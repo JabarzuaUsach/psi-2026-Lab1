@@ -8,7 +8,7 @@ def muestrear(fun, fs, duracion):
     if duracion < 0:
         raise ValueError("La duración debe ser no negativa")
 
-    n = int(fs * duracion)
+    n = round(fs * duracion)
     t = np.arange(n) / fs
     x = np.asarray(fun(t))
 
