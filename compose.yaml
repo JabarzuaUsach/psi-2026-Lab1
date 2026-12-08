@@ -1,0 +1,17 @@
+services:
+  lab1:
+    build:
+      context: .
+      target: runtime
+    image: psi-lab:runtime
+    environment:
+      MPLBACKEND: Agg
+    volumes:
+      - ./out:/app/out
+      - ./datos:/app/datos
+
+  tests:
+    build:
+      context: .
+      target: dev
+    image: psi-lab:dev

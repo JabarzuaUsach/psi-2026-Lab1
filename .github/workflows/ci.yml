@@ -29,3 +29,17 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install ".[dev]"
       - run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - run: docker compose run --rm tests
+      # Solo tareas 1 a 4: el caso A necesita descargar datos de PhysioNet
+      - run: docker compose run --rm lab1 sh -c 'for t in tarea1 tarea2 tarea3 tarea4; do python -m psi_lab.lab1.tareas.$t || exit 1; done'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figuras-lab1
+          path: out/
